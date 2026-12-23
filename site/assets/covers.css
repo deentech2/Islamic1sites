@@ -1,0 +1,167 @@
+/* Book covers: ten typographic designs, no imagery, no ornament.
+   Every cover scales with its container, so the same markup works in a card,
+   on the book page, and in a full-size export. Sizes use cqw (container width). */
+
+.cov {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(20, 40, 30, .14);
+}
+.cov__in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 11cqw 9cqw;
+}
+.cov__kick {
+  font: 600 3.1cqw/1.25 Inter, system-ui, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.cov__title {
+  font-size: 12cqw;
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+.cov__title > span { display: block; width: 100%; }
+.cov__title { overflow: hidden; }
+.cov__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 2cqw;
+  font: 500 3.1cqw/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: .02em;
+  flex-wrap: wrap;
+}
+
+/* 1 cream, centred serif */
+.cov--1 { background: #f6f1e6; color: #14432f; }
+.cov--1 .cov__in { align-items: center; text-align: center; justify-content: center; }
+.cov--1 .cov__kick { color: #8a7a52; margin-bottom: 6cqw; }
+.cov--1 .cov__title { font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 13cqw; justify-content: center; flex: 0 1 auto; }
+.cov--1 .cov__foot { width: 100%; justify-content: center; color: #3f5c4c; margin-top: 6cqw; }
+
+/* 2 near black, bold sans, lower block */
+.cov--2 { background: #0e1411; color: #f7f5ef; }
+.cov--2 .cov__in { justify-content: space-between; }
+.cov--2 .cov__kick { color: #b99a4e; }
+.cov--2 .cov__title { font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 13cqw; letter-spacing: -.02em; align-items: flex-end; }
+.cov--2 .cov__foot { color: #a8b3ab; border-top: 1px solid #2b3730; padding-top: 5cqw; }
+
+/* 3 swiss white */
+.cov--3 { background: #fff; color: #12140f; }
+.cov--3 .cov__in { box-shadow: inset 0 0 0 1px #e4e0d3; }
+.cov--3 .cov__kick { color: #1f6f4a; }
+.cov--3 .cov__title { font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 14cqw; letter-spacing: -.035em; }
+.cov--3 .cov__foot { color: #5a5f57; }
+
+/* 4 brand green field */
+.cov--4 { background: #14432f; color: #f3efe2; }
+.cov--4 .cov__kick { color: #a9c3b3; }
+.cov--4 .cov__title { font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 13cqw; color: #fbf8ef; }
+.cov--4 .cov__foot { color: #b9cdc1; }
+
+/* 5 sand, centred serif */
+.cov--5 { background: #e9dfc9; color: #241f16; }
+.cov--5 .cov__in { align-items: center; text-align: center; justify-content: center; }
+.cov--5 .cov__kick { display: none; }
+.cov--5 .cov__title { font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 13cqw; justify-content: center; flex: 0 1 auto; }
+.cov--5 .cov__foot { width: 100%; justify-content: center; color: #6b5a3c; margin-top: 7cqw; letter-spacing: .1em; text-transform: uppercase; }
+
+/* 6 navy */
+.cov--6 { background: #101c2c; color: #f4f2ec; }
+.cov--6 .cov__kick { color: #8fa6c2; }
+.cov--6 .cov__title { font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 13cqw; }
+.cov--6 .cov__foot { color: #9fb0c4; }
+
+/* 7 side band */
+.cov--7 { background: #f7f4ec; color: #1a2b22; }
+.cov--7 .cov__in { padding-left: 34cqw; }
+.cov--7::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 24cqw;
+  background: #1f6f4a;
+}
+.cov--7 .cov__kick { color: #8a7a52; }
+.cov--7 .cov__title { font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 12cqw; }
+.cov--7 .cov__foot { color: #5c6b62; }
+
+/* 8 two zones */
+.cov--8 { background: #fbf9f4; color: #14251d; }
+.cov--8 .cov__in { padding: 0; }
+.cov--8 .cov__kick { background: #efe9db; color: #8a7a52; padding: 9cqw 9cqw 5cqw; border-bottom: 1px solid #ded6c3; }
+.cov--8 .cov__title { padding: 6cqw 9cqw 0; font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 12.5cqw; color: #14432f; }
+.cov--8 .cov__foot { padding: 0 9cqw 9cqw; color: #5c6b62; }
+
+/* 9 minimal editorial */
+.cov--9 { background: #fdfcf9; color: #141613; }
+.cov--9 .cov__kick { color: #1f6f4a; }
+.cov--9 .cov__title { font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 13.5cqw; letter-spacing: -.03em; }
+.cov--9 .cov__foot { color: #565b53; border-top: 3px solid #14432f; padding-top: 4cqw; }
+
+/* 10 warm dark */
+.cov--10 { background: #2a211c; color: #f6efe4; }
+.cov--10 .cov__kick { color: #c8a86a; }
+.cov--10 .cov__title { font-family: Cormorant, Georgia, serif; font-weight: 600; font-size: 13cqw; }
+.cov--10 .cov__foot { color: #cbbfae; border-top: 1px solid #4a3d34; padding-top: 4cqw; }
+
+/* inside a card: a little breathing room, no hover lift of its own */
+.card .cov { margin-bottom: .9rem; box-shadow: 0 6px 18px rgba(20, 40, 30, .12); }
+.book-cover { max-width: 260px; margin: 0 auto 1.75rem; }
+
+/* listing grid: more columns, tighter cards */
+.grid--4 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important; gap: 1.75rem 1.5rem !important; }
+.card--book { background: transparent; box-shadow: none; border: 0; }
+.card--book .card__coverlink { display: block; text-decoration: none; color: inherit; }
+.card--book .card__body--tight { padding: .85rem .15rem 0; }
+.card--book .card__text { font-size: .82rem; line-height: 1.45; color: var(--muted, #6b6f68); margin: 0; }
+.cov__foot { gap: 4cqw; }
+
+@media (max-width: 640px) {
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.1rem .9rem !important; }
+  .cov__kick { font-size: 3.4cqw; }
+  .cov__foot { font-size: 3.2cqw; }
+}
+
+/* Each book sits in its own frame: cover, title, author, clear separation. */
+.grid .card--book {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #e6e1d5);
+  border-radius: 16px;
+  padding: .85rem .85rem 1rem;
+  box-shadow: 0 1px 2px rgba(20, 40, 30, .05), 0 8px 22px rgba(20, 40, 30, .07);
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+.grid .card--book:hover { box-shadow: 0 2px 6px rgba(20, 40, 30, .08), 0 14px 34px rgba(20, 40, 30, .12); transform: translateY(-2px); }
+.card--book .card__coverlink { display: block; }
+.card--book .cov { box-shadow: 0 6px 16px rgba(20, 40, 30, .16); border-radius: 8px; }
+.card--book .card__body--tight { padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.card--book .card__name {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: .98rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: inherit;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card--book .card__by { font-size: .78rem; color: var(--muted, #6b6f68); letter-spacing: .01em; }
+.card--book .card__by .dot { opacity: .5; margin: 0 .35rem; }
+[data-theme="dark"] .grid .card--book { background: #111a15; border-color: #23302a; }

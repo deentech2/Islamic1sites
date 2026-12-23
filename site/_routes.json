@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "include": [
+    "/books/*",
+    "/read/*",
+    "/files/*",
+    "/audio/*",
+    "/img/*"
+  ],
+  "exclude": []
+}

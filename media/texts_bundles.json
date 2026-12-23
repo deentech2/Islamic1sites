@@ -1,0 +1,30 @@
+{
+ "en-texts.zip": {
+  "status": "ok",
+  "at": 1798002272,
+  "url": "https://archive.org/download/islamic1sites-texts-en/en-texts.zip",
+  "size": 29714592,
+  "served_bytes": "29714592"
+ },
+ "fr-texts.zip": {
+  "status": "ok",
+  "at": 1798002272,
+  "url": "https://archive.org/download/islamic1sites-texts-en/fr-texts.zip",
+  "size": 11303603,
+  "served_bytes": "11303603"
+ },
+ "sp-texts.zip": {
+  "status": "ok",
+  "at": 1798002273,
+  "url": "https://archive.org/download/islamic1sites-texts-en/sp-texts.zip",
+  "size": 18307963,
+  "served_bytes": "18307963"
+ },
+ "index.csv": {
+  "status": "ok",
+  "at": 1798002273,
+  "url": "https://archive.org/download/islamic1sites-texts-en/index.csv",
+  "size": 1888551,
+  "served_bytes": "1888551"
+ }
+}

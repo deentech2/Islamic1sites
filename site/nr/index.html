@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="nr" dir="ltr" data-im-lang="nr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Det islamske budskap — en klar innføring i islam</title>
+<meta name="description" content="A calm, well-organised introduction to Islam: what Muslims believe, the life of the Prophet Muhammad, the Qur'an, and how a person becomes a Muslim. Available in 33 languages.">
+<meta name="theme-color" content="#14432f">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32">
+<meta name="application-name" content="Islamic Message">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Islamic Message">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>/* set theme and interface language before first paint */
+(function(){try{var p=new URLSearchParams(location.search).get("theme");
+var t=p||localStorage.getItem("im-theme")||"light";
+document.documentElement.setAttribute("data-theme",t);
+var q=new URLSearchParams(location.search).get("ui");
+if(q){localStorage.setItem("im-ui-lang",q);}
+var ul=localStorage.getItem("im-ui-lang");
+if(!ul){var n=(navigator.language||"en").slice(0,2).toLowerCase();ul=(n==="ar")?"ar":"en";}
+if(ul==="ar"){document.documentElement.setAttribute("lang","ar");document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("data-i18n-pending","");}
+var CR=["en", "fr", "sp", "de", "ru", "pt", "it", "nl", "sv", "da", "fi", "el", "pl", "ro", "sq", "bs", "bg", "tr", "sw", "ha", "am", "af", "id", "ph", "hi", "th", "zh", "jp", "ko", "as", "eu", "nr", "la"];window.IM_LANG_READY=CR;
+var seg=(location.pathname.split("/")[1]||"").toLowerCase();
+if(CR.indexOf(seg)>=0){localStorage.setItem("im-content-lang",seg);}
+else if(seg===""&&!localStorage.getItem("im-content-lang")&&!sessionStorage.getItem("im-lang-auto")){
+var nm={es:"sp",ja:"jp",fil:"ph",tl:"ph",in:"id",iw:"he",zh:"zh",pt:"pt",no:"nr",tn:"nr",sr:"bs",hr:"bs",ms:"id",fa:"",ur:""};
+var nl=(navigator.language||"").slice(0,2).toLowerCase();
+var c=nm.hasOwnProperty(nl)?nm[nl]:nl;
+if(c&&c!=="en"&&c!=="ar"&&CR.indexOf(c)>=0){try{sessionStorage.setItem("im-lang-auto","1");}catch(e2){}location.replace("/"+c+"/");}
+}
+}catch(e){}})();
+</script>
+
+</head>
+<body>
+<div class="sheet" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet__scrim" data-menu-close></div>
+  <div class="sheet__panel menu-panel">
+    <div class="sheet__head"><h2>Menu</h2><button class="icon-btn" data-menu-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <nav class="menu-nav" aria-label="Sections">
+      <a class="nav__link" href="index.html">Home</a>
+      <a class="nav__link" href="articles.html">Articles</a>
+      <a class="nav__link" href="books.html">Books</a>
+      <a class="nav__link" href="qa.html">Questions &amp; answers</a>
+      <a class="nav__link" href="search.html">Search everything</a>
+    </nav>
+    <button class="btn btn--ghost" data-lang-open style="width:100%;justify-content:center;margin-top:.5rem">Language settings</button>
+  </div>
+</div>
+
+
+<!-- ================= Header ================= -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="presentation"><circle cx="20" cy="20" r="19" fill="currentColor" opacity=".1"/><text x="20" y="27.5" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="19" font-weight="600" fill="currentColor">IM</text></svg></span>
+      <span>
+        <span class="brand__name">Islamic Message</span>
+        <span class="brand__sub">Knowledge · Clarity · Invitation</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="index.html" aria-current="page">Home</a>
+      <a class="nav__link" href="articles.html">Articles</a>
+      <a class="nav__link" href="books.html">Books</a>
+      <a class="nav__link" href="qa.html">Q&amp;A</a>
+      <a class="nav__link" href="quran.html">Qur'an</a>
+    </nav>
+
+    <div class="header__tools">
+      <button class="radio radio-btn" data-radio aria-pressed="false" aria-label="Qur'an radio: play" title="Qur'an radio">
+        <span class="radio__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <svg class="radio__ico radio__ico--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg class="radio__ico radio__ico--muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+        <span class="radio__label">Qur'an radio</span>
+      </button>
+      <button class="icon-btn menu-btn" data-menu-open aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="icon-btn" href="search.html" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      </a>
+      <button class="lang-btn" data-lang-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+        English
+      </button>
+      <button class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<audio id="quran-radio" preload="none" playsinline aria-hidden="true"></audio>
+<div class="radio-toast" data-radio-toast role="status" aria-live="polite" hidden></div>
+
+<!-- ================= Language suggestion ================= -->
+<div class="container">
+  <div class="resume" data-lang-suggest hidden data-name-fr="Français" data-name-sp="Español" data-name-de="Deutsch" data-name-ru="Русский" data-name-tr="Türkçe" data-name-id="Bahasa Indonesia" data-name-sw="Kiswahili" data-name-pt="Português" data-name-it="Italiano" data-name-fr2="" style="margin-top:1rem">
+    <span>This site is available in <a href="/fr/" data-suggest-link>another language</a>. Switch?</span>
+    <span class="resume__actions">
+      <button class="btn btn--sm btn--primary" onclick="location.href=this.closest('.resume').querySelector('[data-suggest-link]').href">Switch</button>
+      <button class="btn btn--sm btn--ghost" data-suggest-dismiss>Stay in English</button>
+    </span>
+  </div>
+</div>
+
+<!-- ================= Hero ================= -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__pattern" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <span class="eyebrow">Ahl al-Sunnah wa-l-Jama'ah · 33 languages</span>
+    <h1>Understand Islam, with clarity and calm.</h1>
+    <p class="lede">A quiet, well-organised library of the essentials: what Muslims believe, who the Prophet Muhammad was, what the Qur'an says, and what it actually means to become a Muslim. No account, no noise, nothing between you and the text.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="articles.html">
+        Start with the essentials
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="books.html">Browse the library</a>
+    </div>
+
+    <!-- The two cards a newcomer needs first -->
+    <div class="intro">
+      <article class="intro__card">
+        <span class="intro__num">1</span>
+        <h3>What is Islam?</h3>
+        <p>Islam is the submission of the heart and life to the one God — the same message carried by every prophet, from Adam and Noah to Abraham, Moses, Jesus and Muhammad.</p>
+        <ul class="intro__list">
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>One God.</strong> Nothing and no one shares His authority, and He needs no partner, image or intermediary.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>Prophets and revelation.</strong> Guidance came to every nation; the Qur'an is the final book, preserved in its original language.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>Five pillars.</strong> Declaration of faith, prayer, charity, fasting, and pilgrimage — the frame of a Muslim's year.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>A complete way of life.</strong> Worship, family, money and character, all judged by one measure.</span></li>
+        </ul>
+        <a class="btn btn--primary" href="articles.html">Read the essentials</a>
+      </article>
+
+      <article class="intro__card">
+        <span class="intro__num">2</span>
+        <h3>How to become a Muslim</h3>
+        <p>There is no ceremony, no intermediary and no course to finish. Islam begins with a conviction and one sentence spoken with meaning — after that, the rest is learned step by step, at your own pace.</p>
+        <ul class="intro__list">
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>Believe</strong> that God is one, and that Muhammad is His final messenger.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>Say the testimony</strong> — the two sentences below, understood and meant.</span></li>
+          <li><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 10.5 4 4 8-9"/></svg><span><strong>Learn the next steps</strong><span data-no-i18n>: </span><span>a first prayer, a first fast, and the people who will help you.</span></span></li>
+        </ul>
+        <div class="shahada">
+          <span class="shahada__ar" dir="rtl" lang="ar">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</span>
+          <span class="shahada__tr">Ash-hadu an la ilaha illa Allah, wa ash-hadu anna Muhammadan rasulu Allah.</span>
+        </div>
+        <a class="btn btn--gold" href="article.html">How to take the step</a>
+      </article>
+    </div>
+
+    <div class="verse">
+      <div class="verse__ar">وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ</div>
+      <div class="verse__en">"And when My servants question thee concerning Me, then surely I am nigh. I answer the prayer of the suppliant when he crieth unto Me."</div>
+      <div class="verse__ref">Qur'an 2:186 · translation: Marmaduke Pickthall (1930)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Articles ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="eyebrow">Read</span>
+        <h2>Articles that answer the first questions</h2>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="articles.html">All articles</a>
+    </div>
+    <div class="grid grid--3">
+      <article class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 400 225" aria-hidden="true"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f5132"/><stop offset="1" stop-color="#06281c"/></linearGradient></defs><rect width="400" height="225" fill="url(#t1)"/><g transform="translate(200 112)" fill="none" stroke="#ffffff" stroke-opacity=".30"><rect x="-44" y="-44" width="88" height="88" stroke-width="1.2"/><rect x="-44" y="-44" width="88" height="88" stroke-width="1.2" transform="rotate(45)"/><circle r="70" stroke-opacity=".18"/><circle r="96" stroke-opacity=".10"/><path d="M-200 0h120M80 0h120M0 -113v34M0 79v34" stroke-opacity=".16"/></g></svg>
+        </div>
+        <div class="card__body">
+          <span class="tag">Beliefs</span>
+          <h3 class="card__title"><a href="article.html">Who is God in Islam?</a></h3>
+          <p class="card__text">The name Allah, the meaning of tawhid, and why Islam rejects both idols and intermediaries.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 400 225" aria-hidden="true"><defs><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14684a"/><stop offset="1" stop-color="#0a3a28"/></linearGradient></defs><rect width="400" height="225" fill="url(#t2)"/><g transform="translate(200 112)" fill="none" stroke="#ffffff" stroke-opacity=".30"><rect x="-44" y="-44" width="88" height="88" stroke-width="1.2"/><rect x="-44" y="-44" width="88" height="88" stroke-width="1.2" transform="rotate(45)"/><circle r="70" stroke-opacity=".18"/><circle r="96" stroke-opacity=".10"/><path d="M-200 0h120M80 0h120M0 -113v34M0 79v34" stroke-opacity=".16"/></g></svg>
+        </div>
+        <div class="card__body">
+          <span class="tag">The Prophet</span>
+          <h3 class="card__title"><a href="article.html">Muhammad, the final messenger</a></h3>
+          <p class="card__text">His life before and after revelation, and why his character is part of the evidence.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 400 225" aria-hidden="true"><defs><linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8933a"/><stop offset="1" stop-color="#7d611c"/></linearGradient></defs><rect width="400" height="225" fill="url(#t3)"/><g transform="translate(200 112)" fill="none" stroke="#ffffff" stroke-opacity=".30"><rect x="-44" y="-44" width="88" height="88" stroke-width="1.2"/><rect x="-44" y="-44" width="88" height="88" stroke-width="1.2" transform="rotate(45)"/><circle r="70" stroke-opacity=".18"/><circle r="96" stroke-opacity=".10"/><path d="M-200 0h120M80 0h120M0 -113v34M0 79v34" stroke-opacity=".16"/></g></svg>
+        </div>
+        <div class="card__body">
+          <span class="tag">The Qur'an</span>
+          <h3 class="card__title"><a href="article.html">How the Qur'an was preserved</a></h3>
+          <p class="card__text">Oral and written transmission, the manuscripts, and what "unchanged" actually means.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Books ================= -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="eyebrow">Library</span>
+        <h2>Books you can read in full</h2>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="books.html">All books</a>
+    </div>
+    <div class="grid grid--4">
+      <a class="book" href="book.html">
+        <div class="book__cover"><span>The Meaning of the Glorious Qur'an</span></div>
+        <div><div class="book__title">The Meaning of the Glorious Qur'an</div><div class="book__author">Marmaduke Pickthall</div></div>
+      </a>
+      <a class="book" href="book.html">
+        <div class="book__cover book__cover--gold"><span>The Sayings of Muhammad</span></div>
+        <div><div class="book__title">The Sayings of Muhammad</div><div class="book__author">Abdullah al-Mamun al-Suhrawardy</div></div>
+      </a>
+      <a class="book" href="book.html">
+        <div class="book__cover"><span>The Preaching of Islam</span></div>
+        <div><div class="book__title">The Preaching of Islam</div><div class="book__author">T. W. Arnold</div></div>
+      </a>
+      <a class="book" href="book.html">
+        <div class="book__cover book__cover--gold"><span>A Short History of the Saracens</span></div>
+        <div><div class="book__title">A Short History of the Saracens</div><div class="book__author">Syed Ameer Ali</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Q&A + stats ================= -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid--2" style="align-items:start">
+      <div>
+        <div class="section__head">
+          <div><span class="eyebrow">Ask</span><h2>Questions people actually ask</h2></div>
+        </div>
+        <div class="qa-list">
+          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">Why does God allow suffering?</span><span class="qa-item__go">→</span></a>
+          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">What do Muslims believe about Jesus?</span><span class="qa-item__go">→</span></a>
+          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">Do I have to change my name to become a Muslim?</span><span class="qa-item__go">→</span></a>
+          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">How does a new Muslim learn to pray?</span><span class="qa-item__go">→</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="section__head">
+          <div><span class="eyebrow">Find</span><h2>Near you, and in your language</h2></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="stat"><div class="stat__n">33</div><div class="stat__l">Languages</div></div>
+          <div class="stat"><div class="stat__n">190+</div><div class="stat__l">Countries covered</div></div>
+          <div class="stat"><div class="stat__n">0</div><div class="stat__l">Accounts required</div></div>
+          <div class="stat"><div class="stat__n">∞</div><div class="stat__l">Free to read</div></div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <div class="card__body">
+            <span class="tag tag--gold">Islamic centres</span>
+            <h3 class="card__title">A mosque or centre near you</h3>
+            <p class="card__text">A worldwide directory, filtered by country and city, with contact details where they are published.</p>
+            <a class="btn btn--ghost btn--sm" href="search.html" style="align-self:start;margin-top:.5rem">Open the directory</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:.75rem">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="presentation"><circle cx="20" cy="20" r="19" fill="currentColor" opacity=".1"/><text x="20" y="27.5" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-size="19" font-weight="600" fill="currentColor">IM</text></svg></span>
+          <span class="brand__name">Islamic Message</span>
+        </a>
+        <p class="muted" style="font-size:.9rem;max-width:34ch">An introduction to Islam for anyone who wants to understand it — in their own language, without an account.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="articles.html">Articles</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="qa.html">Questions &amp; answers</a></li>
+          <li><a href="article.html">How to become a Muslim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="quran.html">Qur'an &amp; recitations</a></li>
+          <li><a href="audio.html">Audio &amp; video</a></li>
+          <li><a href="centres.html">Islamic centres</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Languages</h4>
+        <ul>
+          <li><a href="#" data-lang-open>English</a></li>
+          <li><a href="#" data-lang-open>Français</a></li>
+          <li><a href="#" data-lang-open>Español</a></li>
+          <li><a href="#" data-lang-open>All 33 →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Islamic Message. Qur'an translation: Marmaduke Pickthall (1930), public domain.</span>
+      <span>Content imported from the original library, in 33 languages.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Language sheet ================= -->
+<div class="sheet" data-lang-sheet role="dialog" aria-modal="true" aria-label="Choose a language">
+  <div class="sheet__scrim"></div>
+  <div class="sheet__panel">
+    <div class="sheet__head">
+            <h2>Language settings</h2>
+      <button class="icon-btn" data-lang-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+        <section class="lang-sec">
+      <h3 class="lang-sec__title">Site language</h3>
+      <p class="muted lang-sec__note">Menus, buttons and labels. Choosing Arabic also flips the layout right to left.</p>
+      <div class="ui-lang-row" data-ui-langs>
+        <button class="ui-lang" type="button" data-ui-lang="en" aria-pressed="true">English</button>
+        <button class="ui-lang" type="button" data-ui-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+      </div>
+    </section>
+    <section class="lang-sec">
+      <h3 class="lang-sec__title">Content language</h3>
+      <p class="muted lang-sec__note">Articles, books and questions. Every language is a complete site, not a machine translation. English is the default.</p>
+    </section>
+    <div class="lang-grid" data-content-langs>
+    <div class="lang-grid" data-content-langs>
+      <a href="/" data-lang="en" aria-current="true"><span>English</span><span class="native">English</span></a>
+      <a href="/fr/"><span>French</span><span class="native">Français</span></a>
+      <a href="/sp/"><span>Spanish</span><span class="native">Español</span></a>
+      <a href="/de/"><span>German</span><span class="native">Deutsch</span></a>
+      <a href="/ru/"><span>Russian</span><span class="native">Русский</span></a>
+      <a href="/pt/"><span>Portuguese</span><span class="native">Português</span></a>
+      <a href="/it/"><span>Italian</span><span class="native">Italiano</span></a>
+      <a href="/nl/"><span>Dutch</span><span class="native">Nederlands</span></a>
+      <a href="/sv/"><span>Swedish</span><span class="native">Svenska</span></a>
+      <a href="/da/"><span>Danish</span><span class="native">Dansk</span></a>
+      <a href="/fi/"><span>Finnish</span><span class="native">Suomi</span></a>
+      <a href="/el/"><span>Greek</span><span class="native">Ελληνικά</span></a>
+      <a href="/pl/"><span>Polish</span><span class="native">Polski</span></a>
+      <a href="/ro/"><span>Romanian</span><span class="native">Română</span></a>
+      <a href="/sq/"><span>Albanian</span><span class="native">Shqip</span></a>
+      <a href="/bs/"><span>Bosnian</span><span class="native">Bosanski</span></a>
+      <a href="/bg/"><span>Bulgarian</span><span class="native">Български</span></a>
+      <a href="/tr/"><span>Turkish</span><span class="native">Türkçe</span></a>
+      <a href="/sw/"><span>Swahili</span><span class="native">Kiswahili</span></a>
+      <a href="/ha/"><span>Hausa</span><span class="native">Hausa</span></a>
+      <a href="/am/"><span>Amharic</span><span class="native">አማርኛ</span></a>
+      <a href="/af/"><span>Afrikaans</span><span class="native">Afrikaans</span></a>
+      <a href="/id/"><span>Indonesian</span><span class="native">Bahasa Indonesia</span></a>
+      <a href="/ph/"><span>Filipino</span><span class="native">Tagalog</span></a>
+      <a href="/hi/"><span>Hindi</span><span class="native">हिन्दी</span></a>
+      <a href="/th/"><span>Thai</span><span class="native">ไทย</span></a>
+      <a href="/zh/"><span>Chinese</span><span class="native">中文</span></a>
+      <a href="/jp/"><span>Japanese</span><span class="native">日本語</span></a>
+      <a href="/ko/"><span>Korean</span><span class="native">한국어</span></a>
+      <a href="/as/"><span>Asian languages</span><span class="native">Multi</span></a>
+      <a href="/eu/"><span>European languages</span><span class="native">Multi</span></a>
+      <a href="/nr/"><span>Tswana</span><span class="native">Setswana</span></a>
+      <a href="/la/"><span>Tswana</span><span class="native">Setswana</span></a>
+    </div>
+  </div>
+</div>
+
+
+<script src="/assets/content.js" defer></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/router.js" defer></script>
+<script src="/assets/sections.js" defer></script>
+</body>
+</html>

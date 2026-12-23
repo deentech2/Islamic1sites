@@ -1,0 +1,20 @@
+# secrets
+.cf_token
+*.pem
+.env
+
+# build output that is delivered separately
+site/data/
+/tmp/
+
+# python
+__pycache__/
+*.pyc
+
+# editor / os
+.DS_Store
+*.bak
+logs/
+
+# content tarball is uploaded as a release asset (over GitHub's 100 MB file limit)
+site-data.tar.gz
