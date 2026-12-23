@@ -48,6 +48,17 @@ def head(title, desc, active, body_attrs=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Islamic Message">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://islammessage1.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://islammessage1.pages.dev/assets/og.png">
 <meta name="theme-color" content="#14432f">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -503,7 +514,12 @@ def localize_title(content, code):
     def _sub(m):
         key = _html.unescape(m.group(1))
         return "<title>" + _html.escape(t.get(key, key), quote=False) + "</title>"
-    return re.sub(r"<title>(.*?)</title>", _sub, content, flags=re.S)
+    content = re.sub(r"<title>(.*?)</title>", _sub, content, flags=re.S)
+    def _sub2(m):
+        key = _html.unescape(m.group(2))
+        return m.group(1) + _html.escape(t.get(key, key), quote=True) + '"'
+    content = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")([^"]*)"', _sub2, content)
+    return content
 
 # inject the ready list into every generated page
 PAGES = [(n, c.replace("__IM_READY__", json.dumps(READY))) for n, c in PAGES]
