@@ -137,7 +137,58 @@ if(c&&c!=="en"&&c!=="ar"&&CR.indexOf(c)>=0){try{sessionStorage.setItem("im-lang-
       <a class="btn btn--ghost" href="books.html">Browse the library</a>
     </div>
 
-    <!-- The two cards a newcomer needs first -->
+</section>
+
+<!-- ================= Section hub ================= -->
+<section class="section section--tight" id="hub">
+  <div class="container">
+    <div class="hub">
+      <a class="hub__card hub__card--articles" href="articles.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h7M9 13h7M9 17h5"/></svg></span>
+        <span class="hub__name">Articles</span>
+        <span class="hub__count"><b data-hub-count="articles">—</b> <span>items</span></span>
+      </a>
+      <a class="hub__card hub__card--books" href="books.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg></span>
+        <span class="hub__name">Books</span>
+        <span class="hub__count"><b data-hub-count="books">—</b> <span>items</span></span>
+      </a>
+      <a class="hub__card hub__card--qa" href="qa.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 1 1-3.2-6.4"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3"/><circle cx="12" cy="17" r=".8" fill="currentColor" stroke="none"/></svg></span>
+        <span class="hub__name">Q&amp;A</span>
+        <span class="hub__count"><b data-hub-count="questions">—</b> <span>items</span></span>
+      </a>
+      <a class="hub__card hub__card--audio" href="audio.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg></span>
+        <span class="hub__name">Audio &amp; video</span>
+        <span class="hub__count"><b data-hub-count="audio">—</b> <span>items</span></span>
+      </a>
+      <a class="hub__card hub__card--quran" href="quran.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6c3-1.5 5-1.5 8 0 3-1.5 5-1.5 8 0v12c-3-1.5-5-1.5-8 0-3-1.5-5-1.5-8 0z"/><path d="M12 6v12"/></svg></span>
+        <span class="hub__name">Qur'an</span>
+        <span class="hub__count"><b data-hub-count="surahs">—</b> <span>Surahs</span></span>
+      </a>
+      <a class="hub__card hub__card--gallery" href="gallery.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4.5L14 17l2.5-2.5L20 18"/></svg></span>
+        <span class="hub__name">Gallery</span>
+        <span class="hub__count"><b data-hub-count="gallery">—</b> <span>items</span></span>
+      </a>
+      <a class="hub__card hub__card--centres" href="centres.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 8v2h16V8z"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span class="hub__name">Islamic centres</span>
+        <span class="hub__count"><b data-hub-count="centres">—</b> <span>items</span></span>
+      </a>
+      <a class="hub__card hub__card--search" href="search.html">
+        <span class="hub__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+        <span class="hub__name">Search</span>
+        <span class="hub__count">&nbsp;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- the two cards a newcomer needs first -->
+<section class="section section--tight"><div class="container">
     <div class="intro">
       <article class="intro__card">
         <span class="intro__num">1</span>
@@ -175,7 +226,7 @@ if(c&&c!=="en"&&c!=="ar"&&CR.indexOf(c)>=0){try{sessionStorage.setItem("im-lang-
       <div class="verse__ref">Qur'an 2:186 · translation: Marmaduke Pickthall (1930)</div>
     </div>
   </div>
-</section>
+</div></section>
 
 <!-- ================= Articles ================= -->
 <section class="section">
@@ -249,44 +300,6 @@ if(c&&c!=="en"&&c!=="ar"&&CR.indexOf(c)>=0){try{sessionStorage.setItem("im-lang-
         <div class="book__cover book__cover--gold"><span>A Short History of the Saracens</span></div>
         <div><div class="book__title">A Short History of the Saracens</div><div class="book__author">Syed Ameer Ali</div></div>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= Q&A + stats ================= -->
-<section class="section">
-  <div class="container">
-    <div class="grid grid--2" style="align-items:start">
-      <div>
-        <div class="section__head">
-          <div><span class="eyebrow">Ask</span><h2>Questions people actually ask</h2></div>
-        </div>
-        <div class="qa-list">
-          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">Why does God allow suffering?</span><span class="qa-item__go">→</span></a>
-          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">What do Muslims believe about Jesus?</span><span class="qa-item__go">→</span></a>
-          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">Do I have to change my name to become a Muslim?</span><span class="qa-item__go">→</span></a>
-          <a class="qa-item" href="qa.html"><span class="qa-item__mark">Q</span><span class="qa-item__q">How does a new Muslim learn to pray?</span><span class="qa-item__go">→</span></a>
-        </div>
-      </div>
-      <div>
-        <div class="section__head">
-          <div><span class="eyebrow">Find</span><h2>Near you, and in your language</h2></div>
-        </div>
-        <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-          <div class="stat"><div class="stat__n">33</div><div class="stat__l">Languages</div></div>
-          <div class="stat"><div class="stat__n">190+</div><div class="stat__l">Countries covered</div></div>
-          <div class="stat"><div class="stat__n">0</div><div class="stat__l">Accounts required</div></div>
-          <div class="stat"><div class="stat__n">∞</div><div class="stat__l">Free to read</div></div>
-        </div>
-        <div class="card" style="margin-top:1rem">
-          <div class="card__body">
-            <span class="tag tag--gold">Islamic centres</span>
-            <h3 class="card__title">A mosque or centre near you</h3>
-            <p class="card__text">A worldwide directory, filtered by country and city, with contact details where they are published.</p>
-            <a class="btn btn--ghost btn--sm" href="search.html" style="align-self:start;margin-top:.5rem">Open the directory</a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -403,5 +416,51 @@ if(c&&c!=="en"&&c!=="ar"&&CR.indexOf(c)>=0){try{sessionStorage.setItem("im-lang-
 <script src="/assets/app.js"></script>
 <script src="/assets/router.js" defer></script>
 <script src="/assets/sections.js" defer></script>
+
+<style>
+.hub { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+@media (max-width:900px){ .hub { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:560px){ .hub { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; } }
+.hub__card { display:flex; flex-direction:column; gap:.45rem; padding:1.15rem 1.15rem 1rem; border:1px solid var(--line,#e4ddcd);
+  border-radius:14px; background:var(--surface,#fffdf8); color:inherit; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.hub__card:hover, .hub__card:focus-visible { transform:translateY(-2px); box-shadow:0 10px 26px rgba(20,67,47,.12); border-color:var(--brand-500,#2a6b4d); }
+.hub__ico { width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:rgba(20,67,47,.08); color:var(--brand-700,#14432f); }
+.hub__ico svg { width:22px; height:22px; }
+.hub__name { font-family:var(--font-display,serif); font-size:1.22rem; font-weight:600; line-height:1.2; }
+.hub__count { font-size:.82rem; color:var(--muted,#6b7267); }
+.hub__count b { font-weight:600; color:var(--ink,#1d231f); }
+[data-theme="dark"] .hub__card { background:#141a17; border-color:#2a322d; }
+[data-theme="dark"] .hub__ico { background:rgba(255,255,255,.07); color:#cfe3d3; }
+[data-theme="dark"] .hub__count b { color:#e8efe9; }
+@media (max-width:560px){ .hub__name{font-size:1.05rem} .hub__ico{width:36px;height:36px} .hub__card{padding:.9rem .9rem .8rem} }
+@media (max-width:640px){
+  .hero__inner{padding-top:.6rem;padding-bottom:.4rem}
+  .hero h1{font-size:2rem;line-height:1.15;margin:.35rem 0 .5rem}
+  .hero .lede{font-size:.98rem;line-height:1.5;margin-bottom:.9rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .hero__actions{margin-bottom:.2rem}
+  .hub{margin-top:.2rem}
+}
+</style>
+<script>
+(function () {
+  var L = (document.documentElement.getAttribute("data-im-lang") || "en").toLowerCase();
+  var base = "/data/" + L + "/";
+  function j(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function set(k, n) {
+    if (!n && n !== 0) return;
+    var el = document.querySelector('[data-hub-count="' + k + '"]');
+    if (el) el.textContent = n.toLocaleString();
+  }
+  Promise.all([j(base + "article/index.json"), j(base + "book/index.json"), j(base + "question/index.json"),
+               j(base + "sections/audio.json"), j(base + "sections/gallery.json"), j(base + "sections/centers.json")])
+    .then(function (r) {
+      var art = r[0] || [], bok = r[1] || [], que = r[2] || [], aud = r[3] || [], gal = r[4] || [], cen = r[5] || [];
+      set("articles", art.length); set("books", bok.length); set("questions", que.length);
+      set("audio", aud.filter(function (x) { return x && x.f; }).length);
+      set("gallery", gal.length); set("centres", cen.length);
+      set("surahs", 114);
+    });
+})();
+</script>
 </body>
 </html>

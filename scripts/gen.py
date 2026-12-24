@@ -408,6 +408,7 @@ search += '''
       <button class="chip" data-filter="book" aria-pressed="false">Books</button>
       <button class="chip" data-filter="qa" aria-pressed="false">Q&amp;A</button>
       <button class="chip" data-filter="quran" aria-pressed="false">Qur'an</button>
+      <button class="chip" data-filter="audio" aria-pressed="false">Audio &amp; video</button>
     </div>
     <p class="muted" style="font-size:.85rem" data-search-count>9 results</p>
     <div style="margin-top:1rem">

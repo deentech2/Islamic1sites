@@ -349,6 +349,26 @@
         noteEl.hidden = false;
         noteEl.textContent = "The PDF opens from this site. If the file is large, give it a moment to start.";
       }
+      try {
+        var hq = new URLSearchParams(location.search).get("h");
+        if (hq) {
+          var Q = parseQuery(hq);
+          if (Q.all.length) {
+            var walk = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, null);
+            var nodes = [], n2;
+            while ((n2 = walk.nextNode())) nodes.push(n2);
+            var re = new RegExp("(" + Q.all.slice().sort(function (a, b) { return b.length - a.length; }).map(variantRe).join("|") + ")", "gi");
+            nodes.forEach(function (nd) {
+              var v = nd.nodeValue;
+              if (!v || !re.test(v)) return;
+              var span = document.createElement("span");
+              span.innerHTML = v.replace(re, '<mark class="hl">$1</mark>');
+              nd.parentNode.replaceChild(span, nd);
+              span.replaceWith.apply(span, Array.prototype.slice.call(span.childNodes));
+            });
+          }
+        }
+      } catch (e3) {}
       document.dispatchEvent(new Event("im:content"));
     }).catch(function () {
       if (titleEl) titleEl.textContent = "Book not found";
@@ -505,7 +525,89 @@
     });
   }
 
-  /* ---------- search over the imported index ---------- */
+  /* ---------- search: word matching, ranking, filters, highlighting ---------- */
+  var LANG_NAMES = {en:"English",fr:"Français",sp:"Español",de:"Deutsch",ru:"Русский",pt:"Português",it:"Italiano",
+    nl:"Nederlands",sv:"Svenska",da:"Dansk",fi:"Suomi",el:"Ελληνικά",pl:"Polski",ro:"Română",sq:"Shqip",bs:"Bosanski",
+    bg:"Български",tr:"Türkçe",sw:"Kiswahili",ha:"Hausa",am:"አማርኛ",af:"Afrikaans",id:"Bahasa Indonesia",ph:"Filipino",
+    hi:"हिन्दी",th:"ไทย",zh:"中文",jp:"日本語",ko:"한국어",as:"Asia",eu:"Europe",nr:"Norsk",la:"Quechua"};
+
+  function sNorm(v) {
+    var s = String(v || "");
+    s = s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "");         /* tashkeel + tatweel */
+    s = s.replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+         .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ک/g, "ك").replace(/ی/g, "ي");
+    s = s.replace(/[\u2018\u2019\u02BC'’`]/g, "").toLowerCase();
+    s = s.replace(/[^\p{L}\p{N}\s]+/gu, " ");
+    return s.replace(/\s+/g, " ").trim();
+  }
+  function parseQuery(raw) {
+    var terms = [], phrases = [], m, re = /"([^"]+)"|“([^”]+)”/g, rest = raw;
+    while ((m = re.exec(raw))) {
+      var ph = sNorm(m[1] || m[2]);
+      if (ph) phrases.push(ph);
+      rest = rest.replace(m[0], " ");
+    }
+    rest.split(/\s+/).forEach(function (w) { var n = sNorm(w); if (n) terms.push(n); });
+    return { terms: terms, phrases: phrases, all: terms.concat(phrases) };
+  }
+  function edit1(a, b) {
+    if (a === b) return true;
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, j = 0, diff = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++diff > 1) return false;
+      if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+    }
+    return true;
+  }
+  function scoreItem(item, Q) {
+    var nt = " " + sNorm(item.n) + " ", nb = " " + sNorm(item.x) + " ", score = 0;
+    for (var i = 0; i < Q.phrases.length; i++) {
+      if (nt.indexOf(Q.phrases[i]) === -1 && nb.indexOf(Q.phrases[i]) === -1) return 0;
+      score += nt.indexOf(Q.phrases[i]) !== -1 ? 260 : 90;
+    }
+    for (var j = 0; j < Q.terms.length; j++) {
+      var t = Q.terms[j], inT = nt.indexOf(" " + t) !== -1 || nt.indexOf(t + " ") !== -1;
+      if (!inT && nb.indexOf(" " + t) === -1 && nb.indexOf(t + " ") === -1) {
+        if (t.length < 4) return 0;
+        var words = (nt + " " + nb).split(" ");
+        var near = words.some(function (w) { return w.length > 2 && edit1(w, t); });
+        if (!near) return 0;
+        score += 6;
+        continue;
+      }
+      score += inT ? 45 : 8;
+    }
+    if (Q.all.length) {
+      var q0 = Q.all.join(" ");
+      if (nt.trim() === q0) score += 600;
+      else if (nt.trim().indexOf(q0) === 0) score += 240;
+      else if (nt.indexOf(q0) !== -1) score += 120;
+    }
+    return score;
+  }
+  /* a regex that still matches when the page text carries hamza forms, ta marbuta,
+     alef maqsura or diacritics that the normalised query does not */
+  function variantRe(term) {
+    var map = { "ا": "[اأإآٱ]", "ي": "[يىئ]", "ه": "[هة]", "و": "[وؤ]", "ك": "[كک]", "ى": "[يى]", "ء": "[ءئؤ]" };
+    var out = "";
+    for (var i = 0; i < term.length; i++) {
+      var ch = term[i];
+      if (/\s/.test(ch)) { out += "\\s+"; continue; }
+      var cls = map[ch] || ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out += cls + "[\\u064B-\\u065F\\u0670]*";
+    }
+    return out;
+  }
+  function hlAll(html, Q) {
+    if (!Q.all.length) return html;
+    var parts = Q.all.slice().sort(function (a, b) { return b.length - a.length; }).map(variantRe);
+    var re;
+    try { re = new RegExp("(" + parts.join("|") + ")", "gi"); } catch (e) { return html; }
+    return html.replace(re, '<mark class="hl">$1</mark>');
+  }
+
   function initSearch(L) {
     var input = document.querySelector("[data-search-input]");
     if (!input) return;
@@ -517,51 +619,145 @@
     old.forEach(function (n) { n.remove(); });
     if (listHost) listHost.appendChild(results);
 
-    var all = [];
-    var types = ["article", "book", "question"];
-    Promise.all(types.map(function (t) {
-      return getJSON("/data/" + L + "/" + t + "/index.json")
-        .then(function (items) { return (items || []).map(function (x) { return { i: x.i, n: x.n, x: x.x, d: x.d, t: t }; }); })
-        .catch(function () { return []; });
-    })).then(function (groups) {
-      groups.forEach(function (g) { all = all.concat(g); });
-      var q = new URLSearchParams(location.search).get("q") || "";
-      if (q) { input.value = q; run(q); }
+    var countEl = document.querySelector("[data-search-count]");
+    var params = new URLSearchParams(location.search);
+    var state = { q: params.get("q") || "", lang: params.get("lang") || L, type: params.get("type") || "all", cat: params.get("cat") || "" };
+
+    /* language + category selects */
+    var bar = document.querySelector(".filters");
+    var langSel = null, catSel = null;
+    if (bar && !document.querySelector("[data-search-lang]")) {
+      var wrap = document.createElement("div");
+      wrap.className = "filters filters--selects";
+      langSel = document.createElement("select");
+      langSel.setAttribute("data-search-lang", "");
+      langSel.setAttribute("aria-label", "Language");
+      var ready = (window.IM_LANG_READY || ["en"]);
+      var opts = ['<option value="all">All languages</option>'];
+      ready.forEach(function (c) { opts.push('<option value="' + c + '">' + (LANG_NAMES[c] || c) + "</option>"); });
+      langSel.innerHTML = opts.join("");
+      catSel = document.createElement("select");
+      catSel.setAttribute("data-search-cat", "");
+      catSel.setAttribute("aria-label", "Section");
+      catSel.innerHTML = '<option value="">All sections</option>';
+      wrap.appendChild(langSel); wrap.appendChild(catSel);
+      bar.parentNode.insertBefore(wrap, bar.nextSibling);
+      langSel.value = state.lang; catSel.value = state.cat;
+      langSel.addEventListener("change", function () { state.lang = langSel.value; run(); });
+      catSel.addEventListener("change", function () { state.cat = catSel.value; run(); });
+    } else if (document.querySelector("[data-search-lang]")) {
+      langSel = document.querySelector("[data-search-lang]");
+      catSel = document.querySelector("[data-search-cat]");
+    }
+
+    /* type chips */
+    var chips = document.querySelectorAll("[data-filter]");
+    Array.prototype.forEach.call(chips, function (c) {
+      var v = c.getAttribute("data-filter");
+      c.setAttribute("aria-pressed", String(v === state.type));
+      c.addEventListener("click", function (e) {
+        e.preventDefault();
+        state.type = v;
+        Array.prototype.forEach.call(chips, function (o) { o.setAttribute("aria-pressed", String(o.getAttribute("data-filter") === v)); });
+        run();
+      });
     });
 
-    function norm(s) {
-      return String(s || "").toLowerCase().replace(/[\u2018\u2019']/g, "").replace(/[^a-z0-9\u0600-\u06ff ]+/g, " ").replace(/\s+/g, " ").trim();
+    var cache = {};
+    function loadLang(code) {
+      if (cache[code]) return Promise.resolve(cache[code]);
+      var types = ["article", "book", "question"];
+      return Promise.all(types.map(function (t) {
+        return getJSON("/data/" + code + "/" + t + "/index.json").then(function (items) {
+          return (items || []).map(function (x) { return { i: x.i, n: x.n, x: x.x, c: x.c, t: t, l: code }; });
+        }).catch(function () { return []; });
+      })).then(function (groups) {
+        var all = [];
+        groups.forEach(function (g) { all = all.concat(g); });
+        cache[code] = all;
+        return all;
+      });
     }
-    function hl(text, q) {
-      var clean = esc(decodeEnt(text));
-      if (!q) return clean;
-      var safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return clean.replace(new RegExp("(" + safe + ")", "i"), '<mark class="hl">$1</mark>');
+    function loadAudio(code) {
+      return getJSON("/data/" + code + "/sections/audio.json").then(function (a) {
+        return (a || []).filter(function (x) { return x && x.f; }).map(function (x) { return { i: x.id, n: x.n, x: x.d || "", c: "", t: "audio", l: code }; });
+      }).catch(function () { return []; });
     }
-    function run(raw) {
-      var q = norm(raw);
-      if (!q) { results.innerHTML = ""; return; }
-      var hits = all.filter(function (it) {
-        return norm(it.n).indexOf(q) !== -1 || norm(it.x).indexOf(q) !== -1;
-      }).sort(function (a, b) {
-        var an = norm(a.n), bn = norm(b.n);
-        var as = an === q ? 3 : an.indexOf(q) === 0 ? 2 : an.indexOf(q) !== -1 ? 1 : 0;
-        var bs = bn === q ? 3 : bn.indexOf(q) === 0 ? 2 : bn.indexOf(q) !== -1 ? 1 : 0;
-        return bs - as;
-      }).slice(0, 60);
-      results.innerHTML = hits.length
-        ? hits.map(function (it) {
-            return '<a class="result" data-no-i18n href="' + readerHref(it.t, it.i, L) + '" style="display:block;text-decoration:none;color:inherit">' +
-              '<h3>' + hl(it.n, q) + '</h3><p>' + typeLabel(it.t) + (it.d ? " · " + esc(it.d) : "") + '</p></a>';
-          }).join("")
-        : '<p class="muted" style="padding:2rem 0">Nothing matches that search.</p>';
+
+    function writeUrl() {
+      var p = new URLSearchParams();
+      if (state.q) p.set("q", state.q);
+      if (state.lang && state.lang !== L) p.set("lang", state.lang);
+      if (state.type && state.type !== "all") p.set("type", state.type);
+      if (state.cat) p.set("cat", state.cat);
+      var qs = p.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
     }
+
+    function render(items, Q, raw) {
+      var hits = items.map(function (it) { return { it: it, s: scoreItem(it, Q) }; })
+        .filter(function (x) { return x.s > 0; })
+        .sort(function (a, b) { return b.s - a.s || String(a.it.n).length - String(b.it.n).length; })
+        .slice(0, 80);
+      if (countEl) countEl.textContent = hits.length ? hits.length + " " + T(hits.length === 1 ? "item" : "items") : "";
+      if (!hits.length) {
+        results.innerHTML = '<p class="muted" style="padding:2rem 0">Nothing matches that search.</p>';
+        return;
+      }
+      results.innerHTML = hits.map(function (x) {
+        var it = x.it;
+        var href = it.t === "audio" ? "/audio.html?lang=" + it.l
+          : readerHref(it.t, it.i, it.l) + "&h=" + encodeURIComponent(raw);
+        var snip = it.x ? String(it.x).slice(0, 190) : "";
+        return '<a class="result" data-no-i18n href="' + href + '" style="display:block;text-decoration:none;color:inherit">' +
+          '<h3>' + hlAll(esc(decodeEnt(it.n || "")), Q) + "</h3>" +
+          (snip ? '<p>' + hlAll(esc(decodeEnt(snip)), Q) + "</p>" : "") +
+          '<p class="muted" style="font-size:.8rem">' + typeLabel(it.t) + (it.c ? " · " + esc(it.c) : "") +
+          (it.l !== L ? " · " + (LANG_NAMES[it.l] || it.l) : "") + "</p></a>";
+      }).join("");
+    }
+
+    function run() {
+      var raw = (input.value || "").trim();
+      state.q = raw;
+      writeUrl();
+      var Q = parseQuery(raw);
+      if (!Q.all.length) { results.innerHTML = ""; if (countEl) countEl.textContent = ""; return; }
+      results.innerHTML = '<p class="muted" style="padding:1rem 0">Searching…</p>';
+      var codes = state.lang === "all" ? (window.IM_LANG_READY || ["en"]) : [state.lang || L];
+      var jobs = codes.map(function (c) { return loadLang(c); });
+      if (state.type === "all" || state.type === "audio") jobs = jobs.concat(codes.map(loadAudio));
+      Promise.all(jobs).then(function (sets) {
+        var items = [];
+        sets.forEach(function (s) { items = items.concat(s); });
+        if (state.type !== "all") items = items.filter(function (x) { return x.t === state.type; });
+        if (state.cat) items = items.filter(function (x) { return String(x.c || "") === state.cat; });
+        if (catSel) {
+          var cats = {}, keep = catSel.value;
+          items.forEach(function (x) { if (x.c) cats[x.c] = (cats[x.c] || 0) + 1; });
+          var list = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }).slice(0, 60);
+          catSel.innerHTML = '<option value="">All sections</option>' + list.map(function (c) {
+            return '<option value="' + esc(c) + '">' + esc(c) + " (" + cats[c] + ")</option>";
+          }).join("");
+          catSel.value = keep;
+        }
+        render(items, Q, raw);
+      });
+    }
+
     var t = null;
     input.addEventListener("input", function () {
       clearTimeout(t);
-      var v = input.value;
-      t = setTimeout(function () { run(v); }, 120);
+      t = setTimeout(run, 220);
     });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); clearTimeout(t); run(); }
+      if (e.key === "Escape") { input.value = ""; run(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    });
+    if (state.q) { input.value = state.q; run(); }
   }
 
   var L = lang();

@@ -801,3 +801,14 @@ html[data-i18n-pending] body { opacity: 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .8rem; }
 .gallery__item { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
 .gallery__item img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+
+/* ==========================================================================
+   Search: highlight + filter selects
+   ========================================================================== */
+mark.hl { background: #ffe27a; color: inherit; padding: 0 .12em; border-radius: 3px; box-decoration-break: clone; }
+[data-theme="dark"] mark.hl { background: #b8891b; color: #fff; }
+.filters--selects { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.filters--selects select { font: inherit; font-size: .88rem; padding: .45rem .6rem; border-radius: 10px;
+  border: 1px solid var(--line, #e4ddcd); background: var(--surface, #fffdf8); color: inherit; max-width: 15rem; }
+[data-theme="dark"] .filters--selects select { background: #141a17; border-color: #2a322d; }
+.result h3 mark.hl, .result p mark.hl { font-weight: inherit; }

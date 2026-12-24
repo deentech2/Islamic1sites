@@ -291,24 +291,29 @@ function imBoot() {
       });
     }
 
-    /* Jump to the search term inside the article */
+    /* Jump to the search term inside the article (retries until the body renders) */
     (function jumpToMatch() {
-      var q = new URLSearchParams(location.search).get("q");
+      var _sp = new URLSearchParams(location.search);
+      var q = _sp.get("q") || _sp.get("h");
       var nq = normQuery(q || "");
       if (!nq) return;
-      var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, null);
-      var nodes = [], node;
-      while ((node = walker.nextNode())) { if (node.nodeValue.trim()) nodes.push(node); }
-      var first = null;
-      nodes.forEach(function (nd) {
-        var marks = wrapMatchesInNode(nd, nq);
-        if (marks.length && !first) { first = marks[0]; first.id = "match"; }
-      });
-      if (!first) return;
-      setTimeout(function () {
-        var y = first.getBoundingClientRect().top + window.scrollY - (window.innerHeight / 3);
-        window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
-      }, 60);
+      var tries = 30;
+      function attempt() {
+        var first = null;
+        var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, null);
+        var nodes = [], node;
+        while ((node = walker.nextNode())) { if (node.nodeValue.trim()) nodes.push(node); }
+        nodes.forEach(function (nd) {
+          var marks = wrapMatchesInNode(nd, nq);
+          if (marks.length && !first) { first = marks[0]; first.id = "match"; }
+        });
+        if (!first) { if (--tries > 0) setTimeout(attempt, 400); return; }
+        setTimeout(function () {
+          var y = first.getBoundingClientRect().top + window.scrollY - (window.innerHeight / 3);
+          window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+        }, 60);
+      }
+      attempt();
     })();
   })();
 
